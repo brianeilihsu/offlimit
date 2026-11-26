@@ -26,6 +26,7 @@ targets:
         CFBundleDisplayName: OffLimit
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit
@@ -56,7 +57,7 @@ targets:
   OffLimitShield:
     type: app-extension
     platform: iOS
-    sources: [Shield]
+    sources: [Shield, Shared/BlockWindow.swift]
     entitlements:
       path: Shield/Shield.entitlements
       properties:
@@ -72,3 +73,22 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit.shield
+
+  # 純邏輯單元測試：跑在 macOS 上，不需要 iOS 模擬器或實機
+  OffLimitTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [Tests, Shared/BlockWindow.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  OffLimitTests:
+    build:
+      targets:
+        OffLimitTests: [test]
+    test:
+      targets: [OffLimitTests]

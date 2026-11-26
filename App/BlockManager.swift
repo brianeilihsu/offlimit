@@ -8,7 +8,10 @@ final class BlockManager: ObservableObject {
     @Published var selection = Shared.loadSelection()
     @Published var isAuthorized = AuthorizationCenter.shared.authorizationStatus == .approved
     @Published var isActive = false
-    @Published var strictMode = Shared.strictMode
+    /// 一改就寫回 App Group，讓 Monitor extension 下次 00:00 套用時讀到最新值
+    @Published var strictMode = Shared.strictMode {
+        didSet { Shared.strictMode = strictMode }
+    }
     @Published var errorMessage: String?
 
     private let center = DeviceActivityCenter()
@@ -35,9 +38,8 @@ final class BlockManager: ObservableObject {
 
     func activate() {
         guard selectedCount > 0 else { errorMessage = "請先選擇要封鎖的 App"; return }
-        Shared.saveSelection(selection)
-        Shared.strictMode = strictMode
         do {
+            try Shared.saveSelection(selection)
             center.stopMonitoring([Shared.activityName])
             try center.startMonitoring(Shared.activityName, during: Shared.schedule)
             // 在時段中途開啟時立即生效
@@ -63,10 +65,13 @@ final class BlockManager: ObservableObject {
                 || !selection.webDomainTokens.isSubset(of: new.webDomainTokens)
             if shrinks { errorMessage = "封鎖時段內只能新增，不能移除 App"; return }
         }
-        selection = new
-        if isActive {
-            Shared.saveSelection(new)
+        guard isActive else { selection = new; return }
+        do {
+            try Shared.saveSelection(new)
+            selection = new
             if Shared.isInBlockWindow() { Shared.applyShield() }
+        } catch {
+            errorMessage = "儲存失敗：\(error.localizedDescription)"
         }
     }
 }

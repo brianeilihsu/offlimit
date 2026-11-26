@@ -9,7 +9,12 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if manager.isAuthorized { mainForm } else { authView }
+                if manager.isAuthorized {
+                    // 每分鐘重繪一次，跨過 00:00 / 18:00 時狀態與鎖定會自動更新
+                    TimelineView(.everyMinute) { _ in mainForm }
+                } else {
+                    authView
+                }
             }
             .navigationTitle("OffLimit")
         }
@@ -35,7 +40,7 @@ struct ContentView: View {
                     Image(systemName: statusIcon).foregroundStyle(statusColor).font(.title2)
                     VStack(alignment: .leading) {
                         Text(statusTitle).font(.headline)
-                        Text("每天 00:00 – 18:00 封鎖").font(.subheadline).foregroundStyle(.secondary)
+                        Text("每天 \(BlockWindow.label) 封鎖").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -69,7 +74,7 @@ struct ContentView: View {
                     Button("停用排程", role: .destructive) { manager.deactivate() }
                         .disabled(manager.isLocked)
                     if manager.isLocked {
-                        Text("封鎖時段中無法停用，18:00 後才能修改。")
+                        Text("封鎖時段中無法停用，\(BlockWindow.endLabel) 後才能修改。")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 } else {

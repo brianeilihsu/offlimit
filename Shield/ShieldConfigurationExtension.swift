@@ -10,7 +10,7 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundColor: UIColor(red: 0.08, green: 0.09, blue: 0.12, alpha: 1),
             icon: UIImage(systemName: "moon.zzz.fill"),
             title: .init(text: "現在不是用\(name.map { " \($0) " } ?? "這個 App ")的時間", color: .white),
-            subtitle: .init(text: "每天 00:00 – 18:00 封鎖中\n18:00 之後再來吧", color: .lightGray),
+            subtitle: .init(text: "每天 \(BlockWindow.label) 封鎖中\n\(BlockWindow.endLabel) 之後再來吧", color: .lightGray),
             primaryButtonLabel: .init(text: "好，我去做別的事", color: .black),
             primaryButtonBackgroundColor: .white
         )
