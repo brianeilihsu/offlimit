@@ -6,7 +6,7 @@ import os
 
 /// App 與 Monitor extension 共用的設定與封鎖邏輯（透過 App Group 共享資料）
 enum Shared {
-    static let appGroup = "group.com.example.offlimit"   // ← 與 entitlements 一致
+    static let appGroup = "group.com.brianeilihsu.offlimit"   // ← 與 entitlements 一致
     static let defaults: UserDefaults = {
         guard let defaults = UserDefaults(suiteName: appGroup) else {
             preconditionFailure("無法開啟 App Group「\(appGroup)」，請確認 entitlements 設定")

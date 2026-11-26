@@ -1,7 +1,7 @@
 # 用 XcodeGen 產生 Xcode 專案：brew install xcodegen && xcodegen
 name: OffLimit
 options:
-  bundleIdPrefix: com.example.offlimit   # ← 改成你自己的
+  bundleIdPrefix: com.brianeilihsu
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -19,7 +19,7 @@ targets:
       path: App/OffLimit.entitlements
       properties:
         com.apple.developer.family-controls: true
-        com.apple.security.application-groups: [group.com.example.offlimit]
+        com.apple.security.application-groups: [group.com.brianeilihsu.offlimit]
     info:
       path: App/Info.plist
       properties:
@@ -29,7 +29,7 @@ targets:
         UIRequiresFullScreen: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianeilihsu.offlimit
     dependencies:
       - target: OffLimitMonitor
       - target: OffLimitShield
@@ -42,7 +42,7 @@ targets:
       path: Monitor/Monitor.entitlements
       properties:
         com.apple.developer.family-controls: true
-        com.apple.security.application-groups: [group.com.example.offlimit]
+        com.apple.security.application-groups: [group.com.brianeilihsu.offlimit]
     info:
       path: Monitor/Info.plist
       properties:
@@ -52,7 +52,7 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).DeviceActivityMonitorExtension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit.monitor
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianeilihsu.offlimit.monitor
 
   OffLimitShield:
     type: app-extension
@@ -62,7 +62,7 @@ targets:
       path: Shield/Shield.entitlements
       properties:
         com.apple.developer.family-controls: true
-        com.apple.security.application-groups: [group.com.example.offlimit]
+        com.apple.security.application-groups: [group.com.brianeilihsu.offlimit]
     info:
       path: Shield/Info.plist
       properties:
@@ -72,7 +72,7 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit.shield
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianeilihsu.offlimit.shield
 
   # 純邏輯單元測試：跑在 macOS 上，不需要 iOS 模擬器或實機
   OffLimitTests:
@@ -82,7 +82,7 @@ targets:
     sources: [Tests, Shared/BlockWindow.swift]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.offlimit.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianeilihsu.offlimit.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:

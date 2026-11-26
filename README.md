@@ -22,7 +22,7 @@
 
 ## 建置步驟（需要 Mac + Xcode 15 以上 + 實體 iPhone，模擬器不支援）
 1. `brew install xcodegen`
-2. 把 `project.yml`、`Shared/Shared.swift` 裡的 `com.example.offlimit` / `group.com.example.offlimit` 換成你自己的 ID，並填入 `DEVELOPMENT_TEAM`
+2. 在 `project.yml` 填入 `DEVELOPMENT_TEAM`（Bundle ID 為 `com.brianeilihsu.offlimit`，App Group 為 `group.com.brianeilihsu.offlimit`；fork 的話請換成自己的）
 3. `xcodegen` → 開啟 `OffLimit.xcodeproj`
 4. 在三個 target 的 Signing & Capabilities 確認有 **Family Controls** 和 **App Groups**
 5. 接上 iPhone 執行
